@@ -3,16 +3,24 @@ public class Task {
     private String title;
     private String description;
     private boolean completed;
+    private String category;
+    private String createdDate;
 
-    public Task(Integer id, String title, String description, boolean completed) {
+    public Task(Integer id, String title, String description, boolean completed, String category, String createdDate) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.completed = completed;
+        this.category = category != null ? category : "General";
+        this.createdDate = createdDate;
+    }
+
+    public Task(String title, String description, String category) {
+        this(null, title, description, false, category, null);
     }
 
     public Task(String title, String description) {
-        this(null, title, description, false);
+        this(null, title, description, false, "General", null);
     }
 
     public Integer getId() {
@@ -45,6 +53,22 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category != null ? category : "General";
+    }
+
+    public String getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(String createdDate) {
+        this.createdDate = createdDate;
     }
 }
 
